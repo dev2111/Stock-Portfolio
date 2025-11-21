@@ -1,0 +1,127 @@
+:root {
+  --primary: #1976d2;
+  --primary-dark: #1059a7;
+  --accent: #03dac6;
+  --bg: #f4f8fb;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+
+.form-container, .portfolio-summary, .stock-card {
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08), 0 1.5px 8px rgba(0,0,0,0.08);
+  background: #fff;
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: transform 0.15s;
+}
+
+.form-container:hover, .portfolio-summary.card:hover, .stock-card.card:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 6px 24px rgba(0,123,255,0.10), 0 3px 12px rgba(0,0,0,0.10);
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 8px 12px;
+  border: 1.5px solid #bcd;
+  border-radius: 8px;
+  font-size: 1rem;
+  flex: 1 1 140px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 1px 8px rgba(25,118,210,0.10);
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(25,118,210,0.15);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  flex: 1 1 100px;
+}
+button:hover {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+}
+
+.portfolio-tracker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 40px 10vw;
+}
+
+.stocks-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 320px;
+  max-width: 550px;
+}
+
+.summary-chip {
+  display: inline-block;
+  padding: 8px 16px;
+  background: var(--accent);
+  border-radius: 20px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  color: #222;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98);}
+  to   { opacity: 1; transform: scale(1);}
+}
+.stock-card {
+  animation: fadeIn 0.4s;
+}
+
+@media (max-width: 900px) {
+  .portfolio-tracker {
+    flex-direction: column;
+    padding: 18px 2vw;
+    gap: 16px;
+  }
+  .form-container, .portfolio-summary, .stock-card {
+    max-width: 100%;
+  }
+  form {
+    flex-direction: column;
+  }
+  input, button {
+    flex: 1 1 100%;
+  }
+}
